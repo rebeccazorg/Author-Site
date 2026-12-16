@@ -404,6 +404,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 .book-teaser{max-width:56ch;margin-bottom:26px;color:var(--off-white)}
 .book-teaser p + p{margin-top:.9em}
+.book-more{display:inline-block;margin-left:18px;font-family:var(--font-label);letter-spacing:.18em;font-size:1.05rem;text-decoration:none;border-bottom:2px solid var(--liquid-gold);padding-bottom:2px}
+.book-title a{color:inherit;text-decoration:none}
+.coming-next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:56px;padding:26px 32px;border:1px dashed rgba(237,168,91,.45);border-radius:12px}
+.coming-next p{margin:0}
+.coming-next .cn-title{font-family:var(--font-display);font-size:1.4rem;color:var(--first-frost);line-height:1.2}
+.coming-next .cn-line{font-family:var(--font-display);font-style:italic;color:var(--off-white)}
+@media (max-width:560px){.book-more{display:table;margin:14px 0 0}.coming-next{padding:22px 20px}}
 .book-ku{
   margin-top:12px;
   font-size:.85rem;
@@ -795,7 +802,7 @@ body.modal-open{overflow:hidden}
         <div>
           <span class="badge badge-now">Available Now</span>
           <p class="pb-series">THE FIRST LINE &middot; BOOK 1</p>
-          <h3 class="book-title pb-title">THE PENALTY BOX</h3>
+          <h3 class="book-title pb-title"><a href="/the-penalty-box/">THE PENALTY BOX</a></h3>
           <!-- EDIT: hook line -->
           <p class="book-hook">He doesn&rsquo;t remember ruining her life. She&rsquo;s going to make sure he does.</p>
           <ul class="pills" aria-label="Tropes and heat level">
@@ -811,6 +818,7 @@ body.modal-open{overflow:hidden}
             <p>A fiercely loyal pub owner. The newly traded NHL star who doesn't recognize the woman whose life he upended. A seven-year grudge, one very public collision, and a slow burn neither of them will admit to&nbsp;&mdash; until it finally, <em>finally</em> ignites.</p>
           </div>
           <a class="btn" href="https://amzn.to/4i9Yvy2" target="_blank" rel="noopener">Read Now</a>
+          <a class="book-more" href="/the-penalty-box/">Blurb &amp; reviews &rarr;</a>
           <p class="book-ku">Kindle Plus &middot; Paperback</p>
         </div>
       </article>
@@ -830,7 +838,7 @@ body.modal-open{overflow:hidden}
         <div>
           <span class="badge badge-now">Available Now</span>
           <p class="pb-series">STANDALONE &middot; VANCOUVER HOCKEY ROMANCE</p>
-          <h3 class="book-title pb-title">BREAKAWAY BABY</h3>
+          <h3 class="book-title pb-title"><a href="/breakaway-baby/">BREAKAWAY BABY</a></h3>
           <ul class="pills" aria-label="Tropes">
             <li class="pill">One Reckless Night</li>
             <li class="pill">Accidental Pregnancy</li>
@@ -844,9 +852,20 @@ body.modal-open{overflow:hidden}
             <p>Spurred by a dare, Leila finds herself in Ragnar's arms after their intimate date&mdash;then flees, humiliated, vowing to put the night behind her. Six weeks later, a positive pregnancy test disrupts her plans to forget him. And as cryptic warnings suggest Ragnar may not be the man he seems, Leila must navigate a maze of deceit where every choice carries a consequence.</p>
           </div>
           <a class="btn" href="https://mybook.to/breakawaybaby" target="_blank" rel="noopener">Read Now</a>
+          <a class="book-more" href="/breakaway-baby/">Reviews &rarr;</a>
           <p class="book-ku">Kindle Plus &middot; Paperback</p>
         </div>
       </article>
+    </div>
+
+    <!-- ------- COMING NEXT: CROSSING LINES ------- -->
+    <div class="coming-next reveal">
+      <div>
+        <p class="eyebrow">Coming Next &middot; The First Line, Book 2</p>
+        <p class="cn-title">Crossing Lines</p>
+        <p class="cn-line">Every call she makes is a line he wants to cross.</p>
+      </div>
+      <a class="btn btn-outline" href="/crossing-lines/">Pre-order &amp; details</a>
     </div>
   </div>
 </section>
@@ -966,7 +985,7 @@ body.modal-open{overflow:hidden}
     <p class="eyebrow">Reader List</p>
     <h2 id="newsletter-heading">Be first in line.</h2>
     <!-- EDIT: newsletter pitch -->
-    <p class="newsletter-sub">Chapter One from Gabriel&rsquo;s POV is coming very soon, plus Ivy &amp; Gabriel&rsquo;s playlist, bonus scenes, behind-the-scenes photos, and early book news.</p>
+<p class="newsletter-sub">Get Chapter One from Gabriel&rsquo;s POV, plus Ivy &amp; Gabriel&rsquo;s playlist, bonus scenes, behind-the-scenes photos, and early book news.</p>
 
     <form class="signup-form"
           action="https://assets.mailerlite.com/jsonp/2494668/forms/192364802622883054/subscribe"
@@ -1146,8 +1165,7 @@ var nlPopup = (function(){
         nlPopup.remember(365);   /* subscribed: never auto-show again */
         var first = document.getElementById('nlName').value.trim();
         var greet = first ? 'You&rsquo;re in, ' + first.replace(/[<>&"]/g,'') + '.' : 'You&rsquo;re in.';
-        note.innerHTML = greet + ' Welcome to the Home Team. &#127954; Watch your inbox for Gabriel&rsquo;s Chapter One (coming very soon), bonus scenes, behind-the-scenes extras, and book news.';
-      })
+        note.innerHTML = greet + ' Welcome to the Home Team. &#127954; Watch your inbox for Gabriel&rsquo;s Chapter One, bonus scenes, behind-the-scenes extras, and book news.';      })
       .catch(function(){
         /* Fallback: submit normally so the signup still goes through
            via MailerLite's own confirmation page */

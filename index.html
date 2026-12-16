@@ -230,13 +230,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     left:0;right:0;
     flex-direction:column;
     gap:0;
-    background:rgba(22,19,23,.97);
+    background:#161317;
     border-bottom:1px solid rgba(189,217,250,.12);
     padding:8px 0 16px;
     display:none;
   }
   .nav-links.open{display:flex}
   .nav-links a{display:block;padding:14px 24px;border-bottom:none}
+}
+
+/* ---------- BOOKS DROP-DOWN ---------- */
+.has-drop{position:relative;display:flex;align-items:center}
+.has-drop > a .caret{display:inline-block;margin-left:6px;font-size:.7em;transition:transform .2s}
+.drop{position:absolute;top:100%;left:50%;min-width:230px;padding:14px 0 10px;margin-top:10px;
+  background:#161317;border:1px solid rgba(189,217,250,.18);border-radius:8px;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;
+  transform:translate(-50%,6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:1200;text-align:left}
+.drop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.has-drop:hover .drop,.has-drop:focus-within .drop,.has-drop.open .drop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.has-drop:hover > a .caret,.has-drop.open > a .caret{transform:rotate(180deg)}
+.drop .drop-label{display:block;font-family:var(--font-label);font-size:.82rem;letter-spacing:.3em;color:var(--liquid-gold);padding:6px 20px 2px;margin:0}
+.drop .drop-label + a{margin-top:2px}
+.drop a.drop-item{display:block;font-family:var(--font-display);font-size:1rem;letter-spacing:0;text-transform:none;
+  color:var(--off-white);text-decoration:none;padding:7px 20px 7px 30px;border:none;white-space:nowrap}
+.drop a.drop-item:hover,.drop a.drop-item:focus-visible{color:var(--liquid-gold);background:rgba(189,217,250,.06)}
+.drop hr{border:0;border-top:1px solid rgba(189,217,250,.12);margin:8px 20px}
+@media (prefers-reduced-motion:reduce){.drop,.has-drop > a .caret{transition:none}}
+@media (max-width:880px){
+  .nav-links .has-drop{display:block}
+  .nav-links .drop{position:static;opacity:1;visibility:visible;transform:none;margin:0;padding:0 0 6px;
+    background:none;border:none;box-shadow:none;min-width:0}
+  .nav-links .drop::before,.nav-links .drop hr,.nav-links .has-drop > a .caret{display:none}
+  .nav-links .drop .drop-label{padding:4px 40px 0}
+  .nav-links .drop a.drop-item{padding:8px 24px 8px 52px}
 }
 
 /* ---------- 5. HERO ---------- */
@@ -730,7 +756,17 @@ body.modal-open{overflow:hidden}
     </button>
 
     <ul class="nav-links" id="navLinks">
-      <li><a href="#books">Books</a></li>
+      <li class="has-drop">
+        <a href="#books" aria-haspopup="true">Books<span class="caret" aria-hidden="true">&#9662;</span></a>
+        <div class="drop">
+          <span class="drop-label">The First Line</span>
+          <a class="drop-item" href="/the-penalty-box/">The Penalty Box</a>
+          <a class="drop-item" href="/crossing-lines/">Crossing Lines</a>
+          <hr>
+          <span class="drop-label">Standalone</span>
+          <a class="drop-item" href="/breakaway-baby/">Breakaway Baby</a>
+        </div>
+      </li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
       <!-- EDIT: newsletter landing page address -->
@@ -1210,6 +1246,22 @@ var nlPopup = (function(){
     }).catch(function(){
       note.innerHTML = 'Something went wrong sending your message. Please email <a href="mailto:rebecca@rebeccazorg.com">rebecca@rebeccazorg.com</a> instead.';
     });
+  });
+})();
+</script>
+<script>
+/* Books drop-down: on touch screens, first tap on "Books" opens the list */
+(function(){
+  document.querySelectorAll('.has-drop').forEach(function(li){
+    var top = li.querySelector(':scope > a'), drop = li.querySelector('.drop');
+    top.addEventListener('click', function(e){
+      var floating = getComputedStyle(drop).position === 'absolute';
+      if(floating && window.matchMedia('(hover: none)').matches && !li.classList.contains('open')){
+        e.preventDefault(); li.classList.add('open');
+      }
+    });
+    document.addEventListener('click', function(e){ if(!li.contains(e.target)) li.classList.remove('open'); });
+    li.addEventListener('keydown', function(e){ if(e.key==='Escape'){ li.classList.remove('open'); top.focus(); top.blur(); } });
   });
 })();
 </script>

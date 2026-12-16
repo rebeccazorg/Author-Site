@@ -78,7 +78,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--liquid-gold);outlin
 .top{padding:14px 0;border-bottom:1px solid rgba(189,217,250,.12);background:rgba(22,19,23,.92);position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo img{height:48px;width:auto}
-.top nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.top nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .top nav a{font-family:var(--font-label);letter-spacing:.2em;font-size:1rem;color:var(--off-white);text-decoration:none;border-bottom:2px solid transparent;padding:4px 0}
 .top nav a:hover,.top nav a[aria-current]{color:var(--liquid-gold);border-bottom-color:var(--liquid-gold)}
 
@@ -168,6 +168,24 @@ h1{font-family:var(--font-label);font-weight:400;letter-spacing:.08em;font-size:
 }
 @media (max-width:420px){.top nav a.hide-sm{display:none}}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* ---------- BOOKS DROP-DOWN ---------- */
+.has-drop{position:relative;display:flex;align-items:center}
+.has-drop > a .caret{display:inline-block;margin-left:6px;font-size:.7em;transition:transform .2s}
+.drop{position:absolute;top:100%;left:50%;min-width:230px;padding:14px 0 10px;margin-top:10px;
+  background:#161317;border:1px solid rgba(189,217,250,.18);border-radius:8px;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0;visibility:hidden;
+  transform:translate(-50%,6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:1200;text-align:left}
+.drop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.has-drop:hover .drop,.has-drop:focus-within .drop,.has-drop.open .drop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.has-drop:hover > a .caret,.has-drop.open > a .caret{transform:rotate(180deg)}
+.drop .drop-label{display:block;font-family:var(--font-label);font-size:.82rem;letter-spacing:.3em;color:var(--liquid-gold);padding:6px 20px 2px;margin:0}
+.drop .drop-label + a{margin-top:2px}
+.drop a.drop-item{display:block;font-family:var(--font-display);font-size:1rem;letter-spacing:0;text-transform:none;
+  color:var(--off-white);text-decoration:none;padding:7px 20px 7px 30px;border:none;white-space:nowrap}
+.drop a.drop-item:hover,.drop a.drop-item:focus-visible{color:var(--liquid-gold);background:rgba(189,217,250,.06)}
+.drop hr{border:0;border-top:1px solid rgba(189,217,250,.12);margin:8px 20px}
+@media (prefers-reduced-motion:reduce){.drop,.has-drop > a .caret{transition:none}}
 </style>
 </head>
 <body>
@@ -179,7 +197,17 @@ h1{font-family:var(--font-label);font-weight:400;letter-spacing:.08em;font-size:
       <img src="https://rebeccazorg.com/logo-rebecca-zorg.png" alt="Rebecca Zorg, Author" width="346" height="158">
     </a>
     <nav aria-label="Main navigation">
-      <a href="https://rebeccazorg.com/#books">Books</a>
+      <span class="has-drop">
+        <a href="https://rebeccazorg.com/#books" aria-haspopup="true">Books<span class="caret" aria-hidden="true">&#9662;</span></a>
+        <div class="drop">
+          <span class="drop-label">The First Line</span>
+          <a class="drop-item" href="https://rebeccazorg.com/the-penalty-box/">The Penalty Box</a>
+          <a class="drop-item" href="https://rebeccazorg.com/crossing-lines/">Crossing Lines</a>
+          <hr>
+          <span class="drop-label">Standalone</span>
+          <a class="drop-item" href="https://rebeccazorg.com/breakaway-baby/">Breakaway Baby</a>
+        </div>
+      </span>
       <a class="hide-sm" href="https://rebeccazorg.com/#about">About</a>
       <a href="https://rebeccazorg.com/newsletter/">Newsletter</a>
     </nav>
@@ -235,7 +263,7 @@ h1{font-family:var(--font-label);font-weight:400;letter-spacing:.08em;font-size:
       <p>A referee can&rsquo;t be anything to a player she&rsquo;s paid to judge. One kiss could end her career.</p>
       <p>And the whole league is watching.</p>
       <p>He knows how to fight for a Cup. Now he has to learn how to fight for her.</p>
-      <p class="tagline">Slow burn. Forbidden romance. A grovel that costs him. Dual POV. Crossing Lines is Book 2 in The First Line series.</p>
+      <p class="tagline">Slow burn. Forbidden romance. A grovel that costs him. Dual POV, guaranteed HEA. Crossing Lines is Book 2 in The First Line series.</p>
     </div>
   </div>
 </section>
@@ -268,5 +296,21 @@ h1{font-family:var(--font-label);font-weight:400;letter-spacing:.08em;font-size:
 <footer class="site-foot">
   <div class="wrap">&copy; 2026 Rebecca Zorg &middot; <a href="https://rebeccazorg.com/">rebeccazorg.com</a></div>
 </footer>
+<script>
+/* Books drop-down: on touch screens, first tap on "Books" opens the list */
+(function(){
+  document.querySelectorAll('.has-drop').forEach(function(li){
+    var top = li.querySelector(':scope > a'), drop = li.querySelector('.drop');
+    top.addEventListener('click', function(e){
+      var floating = getComputedStyle(drop).position === 'absolute';
+      if(floating && window.matchMedia('(hover: none)').matches && !li.classList.contains('open')){
+        e.preventDefault(); li.classList.add('open');
+      }
+    });
+    document.addEventListener('click', function(e){ if(!li.contains(e.target)) li.classList.remove('open'); });
+    li.addEventListener('keydown', function(e){ if(e.key==='Escape'){ li.classList.remove('open'); top.focus(); top.blur(); } });
+  });
+})();
+</script>
 </body>
 </html>
